@@ -1,5 +1,6 @@
 
 @import url("partials/normalize.min.css");
+@import url("partials/variables.css");
 @import url("partials/header.css");
 @import url("partials/footer.css");
 @import url("partials/blocks.css");
@@ -8,125 +9,41 @@
 @import url("partials/eventform.css");
 
 
-
-
 @import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
     
-
-
-
-
-
-
-
     h1 {
         text-align: center;
-        color: white;
+        color: var(--rw-color);
         margin-top: 0px;
         margin-bottom: 25px;
     }
-    /* nav a {
-        padding: 4px;
-        color: white;
-        display: block;
-        text-align: center;
-        text-decoration: none;
-        border-top: 1px solid gray;
-    }
-    /* nav a:hover {
-        text-decoration: none;
-        color: #5a0001;
-    } */
+
          nav a:hover {
         animation: colorChange 0.5s forwards;
     }
  
     @keyframes colorChange {
         from {
-            color: white;
+            color: var(--rw-color);
         }
         to {
-            color: #5a0001;
+            color: var(--rw-color-change-hover);
         }
     }
-
-        .navmobile a {
-        padding: 4px;
-        color: white;
-        display: block;
-        text-align: center;
-        text-decoration: none;
-        border-top: 1px solid gray;
-    }
-    
-    .navbar {
-        display: none;
-    }
-
-     /* nav a:hover {
-        text-decoration: none;
-        color: #5a0001;
-    } */
-
-    .navmobile a:hover {
-        animation: colorChange 0.5s forwards;
-    }
-
-    .navbar a:hover {
-        animation: colorChange 0.5s forwards;
-    }
-
 
     @keyframes colorChange {
         from {
-            color: white;
+            color: var(--rw-color);
         }
         to {
-            color: yellow;
+            color: var(--rw-text-change-hover);
         }
     } 
-
-    footer {
+    h2 {
         text-align: center;
-        color: white;
-    }
-    .menu-btn {
-        cursor: pointer;
-        border: none;
-        background-color: transparent;
-    }
-    .bar1, .bar2, .bar3 {
-        width: 30px;
-        height: 4px;
-        background-color: white;
-        margin: 5px 0;
-        transition: 0.4s;
-    }
-    .change .bar1 {
-        transform: none;
-    }
-    .change .bar2 {opacity: 1;}
-    .change .bar3 {
-        transform: none;
-    }
-    .bar1 {
-        transform: translate(0, 8.5px) rotate(-45deg);
-    }
-    .bar2 {opacity: 0;}
-    .bar3 {
-        transform: translate(0, -8.5px) rotate(45deg);
-    }
-    .hide {
-            display: none;
-    }
-    .indexCard {
-    padding: 20px;
-    background-color: white;
-    margin: 3px;
-    border: 1px solid #555;
-    text-align: center;
-    justify-content: center;
-    min-width: 250px;
+        color: var(--rw-h2-color);
+        margin-top: 0px;
+        margin-bottom: 25px;
     }
     .logo {
         width: 85%;
@@ -143,7 +60,7 @@
 
     /* "Character Card" */
     label {
-        color: white;
+        color: var(--rw-color);
         padding-right: 10px;
     }
     input {
@@ -154,8 +71,8 @@
         margin: 20px;
         border: none;
         border-radius: 8px;
-        background-color: #5d747b;
-        color: white;
+        background-color: var(--rw-name-background-color);
+        color: var(--rw-color);
         font-weight: bold;
         cursor: pointer;
         transition: background-color 0.5s ease;
@@ -164,19 +81,6 @@
     button:hover {
         background-color: #58605a;
     }      
-
-    .image{
-        width: 400px;
-        border-radius: 15px 15px 0 0;
-    }
-    .name {
-        font-size: 1.5em;
-        font-weight: bold;
-        margin: -4px 0 20px 0;
-        color: white;
-        padding: 15px 0 15px 35px;
-        background-color: #5d747b;
-    }
     .stats {
         margin: 10px 15px 7px 35px;
         text-align: left;
@@ -185,46 +89,31 @@
         margin: 5px 0;
         color: #f0f4f8;
     }
-    .isoscelesImage {
-        width: 225px;
-        height: auto;
-        padding-top: 15px;
-    }
-    .obtuseImage {
-        width: 225px;
-        height: auto;
-        padding-top: 15px;
-    }
-    .acuteImage {
-        width: 225px;
-        height: auto;
-        padding-top: 15px;
-    }
     .buttons {
         text-align: center;
     }    
     .formula-card {
-        border: 1px solid #ccc;
+        border: 1px solid var(--rw-border-color);
         padding: 1rem;
         margin-bottom: 1rem;
         border-radius: 8px;
         background-color: #f9f9f9;
     }
     #cardTop {
-        background-color: white;
+        background-color: var(--rw-color);
         height: 250px;
     }
     #contactusCardTop {
-        background-color: #5d747b;
+        background-color: var(--rw-name-background-color);
         margin: 2rem;
         border-radius: 8px;
     }
     #contactform {
-        border: 1px solid #ccc;
+        border: 1px solid var(--rw-border-color);
         padding: 1rem;
         margin-bottom: 2rem;
         border-radius: 8px;
-        background-color: #5d747b;
+        background-color: var(--rw-name-background-color);
         height: auto;
         max-width: 90%;
     }
@@ -234,13 +123,6 @@
     main {
         grid-template-columns: 1fr 1fr;
     }
-    /* nav a {
-        display: inline;
-        border-top: none;
-    }
-    nav {
-        text-align: right;
-    } */
     
     .navmobile a {
         display: none;
@@ -248,25 +130,17 @@
 
      .navbar a {
         padding: 4px;
-        color: white;
+        color: var(--rw-color);
         display: block;
         text-align: center;
         text-decoration: none;
       /*  border-top: 1px solid gray; */
     } 
-    
-    /* .navbar a {
-        display: inline;
-        border-top: none;
-    } */
-    /* .navbar {
-        text-align: right;
-    }  */
 
     /* Top Drop-down Menu Styling */
         .navbar {
             display: contents;
-            background-color: #799496;
+            background-color: var(--rw-primary-color);
             /* justify-content: flex-end;
             /* background-color: #799496; */
             position: relative; 
@@ -277,7 +151,7 @@
             margin: 0;
             padding: 0;
             display: flex;
-            background-color: #799496;
+            background-color: var(--rw-primary-color);
             justify-content: flex-end;
         }
 
@@ -287,28 +161,28 @@
 
         .nav-item a {
             display: block;
-            color: white;
+            color: var(--rw-color);
             text-align: center;
             padding: 14px 20px;
             text-decoration: none;
         }
 
         .nav-item a:hover {
-            background-color: #5a0001;
+            background-color: var(--rw-color-change-hover);
         }
 
         /* Drop-down Content (Hidden by default) */
         .dropdown-content {
             display: none;
             position: absolute;
-            background-color: #799496;
+            background-color: var(--rw-primary-color);
             min-width: 160px;
-            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            box-shadow: 0px 8px 16px var(--rw-box-shadow);
             z-index: 1;
         }
 
         .dropdown-content a {
-            color: white;
+            color: var(--rw-color);
             padding: 12px 16px;
             text-decoration: none;
             display: block;
@@ -316,7 +190,7 @@
         }
 
         .dropdown-content a:hover {
-            background-color: #5a0001;
+            background-color: var(--rw-color-change-hover);
         }
 
         /* Show the drop-down menu on hover */
@@ -324,28 +198,28 @@
             display: block;
         }
 
-    footer {
-        display: flex;       
-    }
-    .cards {
-        display: grid;
-        grid-template-columns: 1fr;   
-    }
-    .menu-btn {
-        display: none;
-    }
-    .sidesAndAngles {
+        footer {
+            display: flex;       
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr;   
+        }
+        .menu-btn {
+            display: none;
+        }
+        .sidesAndAngles {
+            display: flex;
+            gap: 25px;
+        }
+        .card {
+            width: 700px;
+        }
+        #top {
         display: flex;
-        gap: 25px;
-    }
-    .card {
-        width: 700px;
-    }
-    #top {
-    display: flex;
-    flex-direction: row;
-    }  
-    #version {
-        margin-left: auto; 
-    }
+        flex-direction: row;
+        }  
+        #version {
+            margin-left: auto; 
+        }
 }
