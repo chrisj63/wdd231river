@@ -11,14 +11,6 @@ const ticketForm = document.querySelector("#ticketform");
 const modalResponse = document.querySelector("#modal-response");
 
 
-// Ensure they choose a date later than the current date
-// function isPastDate(value) {
-//   const today = new Date();
-//   today.setHours(0, 0, 0, 0);
-//   const chosen = new Date(value);
-//   return chosen < today;
-// }
-
 ticketForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
@@ -28,11 +20,6 @@ ticketForm.addEventListener("submit", function (event) {
   const availableDate = dateInput.value;
   const comment = commentInput.value.trim();
 
-//   // Let the user know if they choose an invalid past date
-//   if (isPastDate(availableDate)) {
-//     output.textContent = "Please choose a later date.";
-//     return;
-//   }
 
   // Display the successful form submission output
     modalResponse.innerHTML =`
@@ -47,23 +34,6 @@ ticketForm.addEventListener("submit", function (event) {
 
   ticketForm.reset();
 });
-
-
-// ticketForm.addEventListener("submit", function (event) {
-//     event.preventDefault();
-//     const formData = new FormData(ticketForm);
-
-//     const firstName = formData.get("firstName");
-//     const lastName = formData.get("lastName");
-//     const email = formData.get("email");
-//     const availableDate = formData.get("availableDate");
-//     const comment = formData.get("comment");
-
-
-// });
-
-
-
 
  function openModal() {
      modal.classList.add("open");

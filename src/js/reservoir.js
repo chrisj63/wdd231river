@@ -151,9 +151,6 @@ async function setDateLimits() {
 }
 
 
-
-
-
 function parseLocalDate(isoDateStr) {
     const [year, month, day] = isoDateStr.split("-").map(Number);
     return new Date(year, month - 1, day);
