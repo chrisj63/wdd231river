@@ -2,6 +2,8 @@ const dateInput = document.getElementById("availableDate");
 const tableBody = document.getElementById("dataTableBody");
 const getDataButton = document.getElementById("getReservoirData");
 const reservoir_date_key = "reservoirSelectedDate";
+const params = new URLSearchParams(window.location.search);
+const urlDate = params.get("date");
 
 
 const JSON_SOURCES = {
@@ -22,7 +24,9 @@ const FALLBACK_ROWS = [
 ];
 
 const savedDate = localStorage.getItem(reservoir_date_key);
-if (savedDate) {
+if (urlDate) {
+    dateInput.value = urlDate;
+} else if (savedDate) {
     dateInput.value = savedDate;
 }
 
@@ -104,6 +108,52 @@ async function getReservoirMaps() {
     return reservoirMaps;
 }
 
+function getAvailableStartRange(maps) {
+    const allMaps = [
+        maps.inflowMap,
+        maps.elevationMap,
+        maps.storageMap,
+        maps.releaseMap
+    ];
+
+    // Keep dates that exist in every JSON file.
+    const commonDates = [...allMaps[0].keys()]
+        .filter((date) => allMaps.every((map) => map.has(date)))
+        .sort();
+
+    const validStarts = commonDates.filter((startDate) => {
+        const range = getDateRangeInclusive(startDate, 39);
+        return range.every((date) => allMaps.every((map) => map.has(date)));
+    });
+
+    return {
+        min: validStarts[0],
+        max: validStarts[validStarts.length - 1]
+    };
+}
+
+async function setDateLimits() {
+    const maps = await getReservoirMaps();
+    const { min, max } = getAvailableStartRange(maps);
+
+    if (!min || !max) {
+        dateInput.disabled = true;
+        return;
+    }
+
+    dateInput.min = min;
+    dateInput.max = max;
+
+    if (dateInput.value && (dateInput.value < min || dateInput.value > max)) {
+        dateInput.value = "";
+        localStorage.removeItem(reservoir_date_key);
+    }
+}
+
+
+
+
+
 function parseLocalDate(isoDateStr) {
     const [year, month, day] = isoDateStr.split("-").map(Number);
     return new Date(year, month - 1, day);
@@ -124,7 +174,7 @@ function getDateRangeInclusive(startDateStr, daysAhead = 39) {
         const current = new Date(
             start.getFullYear(),
             start.getMonth(),
-            start.getDate() + i
+            start.getDate() - i
         );
         dates.push(formatLocalDate(current));
     }
@@ -167,7 +217,7 @@ function renderReservoirTable(rows = FALLBACK_ROWS) {
 
     tableBody.innerHTML = "";
 
-    rows.slice(0, 39).forEach((entry) => {
+    rows.slice(0, 40).forEach((entry) => {
         const tr = document.createElement("tr");
         const cells = [
             entry.date,
@@ -188,47 +238,57 @@ function renderReservoirTable(rows = FALLBACK_ROWS) {
 }
 
 async function handleLoadReservoirData() {
-    const rawValue = dateInput?.value?.trim();
-    if (!rawValue) {
+    const isoDate = dateInput?.value?.trim();
+
+    if (!isoDate) {
         renderReservoirTable(FALLBACK_ROWS);
         return;
     }
 
-    // Supports YYYY-MM-DD (from <input type="date">) or MM/DD/YYYY (from text input like 09/25/2026)
-    let isoDate = rawValue;
-    const slashMatch = rawValue.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-    if (slashMatch) {
-        const [, mm, dd, yyyy] = slashMatch;
-        isoDate = `${yyyy}-${mm.padStart(2, "0")}-${dd.padStart(2, "0")}`;
-    }
-
     try {
         const maps = await getReservoirMaps();
-        const rows = buildReservoirRows(isoDate, maps);
-        renderReservoirTable(rows);
+        const { min, max } = getAvailableStartRange(maps);
+
+        if (!min || !max || isoDate < min || isoDate > max) {
+            dateInput.setCustomValidity(
+                `Choose a start date from ${min} through ${max}.`
+            );
+            dateInput.reportValidity();
+            return;
+        }
+
+        dateInput.setCustomValidity("");
+        renderReservoirTable(buildReservoirRows(isoDate, maps));
     } catch (err) {
-        console.warn("Failed to load reservoir JSON (showing fallback rows):", err);
+        console.warn("Failed to load reservoir JSON:", err);
         renderReservoirTable(FALLBACK_ROWS);
     }
-
 }
-
 getDataButton?.addEventListener("click", handleLoadReservoirData);
 
 
-dateInput?.addEventListener("change", () => {
-    const selectedDate = dateInput.value;
-    if (selectedDate) {
-        localStorage.setItem(reservoir_date_key, selectedDate);
+dateInput?.addEventListener("change", async () => {
+    await setDateLimits();
+
+    if (dateInput.value && dateInput.checkValidity()) {
+        localStorage.setItem(reservoir_date_key, dateInput.value);
+
+        const params = new URLSearchParams(window.location.search);
+        params.set("date", dateInput.value);
+
+        window.history.replaceState({}, "", `${window.location.pathname}?${params}`);
+
+        handleLoadReservoirData();
+    } else {
+        dateInput.reportValidity();
     }
-    handleLoadReservoirData();
 });
 
 
 
 // Initial render
 renderReservoirTable(FALLBACK_ROWS);
-handleLoadReservoirData();
+setDateLimits().then(handleLoadReservoirData);
 
 
 

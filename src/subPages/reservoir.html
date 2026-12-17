@@ -8,7 +8,7 @@
     <meta name="author" content="Chris Johnson and Matt Berg">
     <!-- https://github.com/chrisj63/wdd231riverwork -->
     <title>Colorado River Data</title>
-    <link rel="icon" href="./images/favicon.ico">
+    <link rel="icon" href="src/styles/css/images/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
@@ -60,6 +60,14 @@
         </header>
         <main class="cards">
             <section class="card">
+                <div class="field">
+                    <label for="availableDate">Event Date</label>
+                    <input id="availableDate" name="availableDate" type="date" required />
+                    <div class="para">
+                        <p>Enter date prior to October 1, 2026.&nbsp;</p>
+                        <p>40 days of data will display.</p>
+                    </div>
+                </div>
                 <div id="cardTop">
                     <h2>Flaming Gorge Reservoir</h2>
                     <section id="dataTableSection">
@@ -87,14 +95,6 @@
                         </table>
                     </section>
                     </br>
-                </div>
-                <div class="field">
-                    <label for="availableDate">Event Date</label>
-                    <input id="availableDate" name="availableDate" type="date" required />
-                    <div class="para">
-                        <p>Enter date prior to October 1, 2026.&nbsp;</p>
-                        <p>40 days of data will display.</p>
-                    </div>
                 </div>
                 <div id="dataCard">
                 </div>
